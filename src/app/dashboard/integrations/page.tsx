@@ -1,4 +1,4 @@
-import { Card, PageHeader } from "@/components/ui";
+import { Card } from "@/components/ui";
 import { requireSession } from "@/lib/auth";
 import { embedToken, ensureCustomer, ensureProductConnection, fastnConfigured, FastnError, iframeSrc } from "@/lib/fastn";
 
@@ -24,10 +24,6 @@ export default async function IntegrationsPage() {
 
   return (
     <>
-      <PageHeader
-        title="Integrations"
-        description="Connect the apps your team uses and send every new response where it needs to go."
-      />
       {src ? (
         <Card className="overflow-hidden">
           <iframe src={src} title="Formflow integrations" className="block h-[760px] w-full border-0" allow="clipboard-write" />
