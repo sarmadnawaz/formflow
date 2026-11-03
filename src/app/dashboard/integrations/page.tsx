@@ -25,9 +25,17 @@ export default async function IntegrationsPage() {
   return (
     <>
       {src ? (
-        <Card className="overflow-hidden">
-          <iframe src={src} title="Formflow integrations" className="block h-[760px] w-full border-0" allow="clipboard-write" />
-        </Card>
+        // Break out of the dashboard's max-w-6xl column so the hub gets the full window.
+        <div className="relative left-1/2 -mt-4 w-[min(calc(100vw-3rem),96rem)] -translate-x-1/2">
+          <Card className="overflow-hidden shadow-sm">
+            <iframe
+              src={src}
+              title="Formflow integrations"
+              className="block h-[calc(100dvh-7rem)] min-h-[640px] w-full border-0"
+              allow="clipboard-write"
+            />
+          </Card>
+        </div>
       ) : (
         <Card className="px-6 py-12 text-center text-sm text-slate-500">{problem}</Card>
       )}
